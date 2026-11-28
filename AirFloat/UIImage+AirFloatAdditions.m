@@ -29,6 +29,7 @@
 //
 
 #import <AVFoundation/AVFoundation.h>
+#import <CoreImage/CoreImage.h>
 
 #import "UIImage+AirFloatAdditions.h"
 
@@ -73,12 +74,15 @@
 
 - (UIImage *)imageGaussianBlurredWithRadius:(CGFloat)radius {
     
-    if ([[UIDevice currentDevice].systemVersion floatValue] >= 6 && [UIApplication sharedApplication].applicationState == UIApplicationStateActive) {
+    if (self.CGImage == NULL) {
+        return nil;
+    }
+    
+    if ([UIApplication sharedApplication].applicationState == UIApplicationStateActive) {
         
         @try {
             
-            EAGLContext* glContext = [[EAGLContext alloc] initWithAPI:kEAGLRenderingAPIOpenGLES2];
-            CIContext* ciContext = [CIContext contextWithEAGLContext:glContext];
+            CIContext* ciContext = [CIContext contextWithOptions:nil];
             
             CGAffineTransform transform = CGAffineTransformIdentity;
             
@@ -102,6 +106,9 @@
             
             CGImageRef outImage = [ciContext createCGImage:outputImage
                                                   fromRect:[inputImage extent]];
+            if (outImage == NULL) {
+                return nil;
+            }
             
             UIImage* result = [UIImage imageWithCGImage:outImage];
             CGImageRelease(outImage);

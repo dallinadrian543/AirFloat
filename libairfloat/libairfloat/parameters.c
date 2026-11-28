@@ -141,7 +141,9 @@ void _parameters_parse_http_authentication(struct parameters_t* p, const void* b
 size_t _parameters_write_http_header(struct parameters_t* p, void* buffer, size_t buffer_size) {
     
     size_t write_pos = 0;
-    bzero(buffer, buffer_size);
+    if (buffer != NULL && buffer_size > 0) {
+        bzero(buffer, buffer_size);
+    }
     char* c_buffer = (char*)buffer;
     
     for (uint32_t i = 0 ; i < p->parameters_count ; i++) {
@@ -164,7 +166,7 @@ size_t _parameters_write_http_header(struct parameters_t* p, void* buffer, size_
         }
     }
     
-    if (buffer != NULL)
+    if (buffer != NULL && write_pos < buffer_size)
         c_buffer[write_pos] = '\0';
     
     return write_pos + 1;

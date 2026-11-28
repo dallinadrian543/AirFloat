@@ -1,0 +1,29 @@
+﻿2026-11-28T21:07:43.7171430Z ##[group]Run xcodebuild -version
+2026-11-28T21:07:43.7172990Z [36;1mxcodebuild -version[0m
+2026-11-28T21:07:43.7174080Z [36;1mxcodebuild -project AirFloat.xcodeproj -list[0m
+2026-11-28T21:07:43.7262780Z shell: /bin/bash -e {0}
+2026-11-28T21:07:43.7265050Z ##[endgroup]
+2026-11-28T21:07:44.0526150Z Xcode 26.6
+2026-11-28T21:07:44.1493200Z Build version 17F113
+2026-11-28T21:07:47.0549360Z Command line invocation:
+2026-11-28T21:07:47.0551640Z     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project AirFloat.xcodeproj -list
+2026-11-28T21:07:47.0553450Z 
+2026-11-28T21:07:54.0420600Z Information about project "AirFloat":
+2026-11-28T21:07:54.0422190Z     Targets:
+2026-11-28T21:07:54.0422760Z         AirFloat
+2026-11-28T21:07:54.0424000Z 
+2026-11-28T21:07:54.0434910Z     Build Configurations:
+2026-11-28T21:07:54.0436010Z         Debug
+2026-11-28T21:07:54.0437280Z         Debug (Server Logs)
+2026-11-28T21:07:54.0617880Z         Debug (Server Logs - ALAC Software)
+2026-11-28T21:07:54.0637730Z         Release
+2026-11-28T21:07:54.0639290Z         Release (Server Logs)
+2026-11-28T21:07:54.0641500Z         App Store Distribution
+2026-11-28T21:07:54.0642080Z         Ad Hoc Distribution
+2026-11-28T21:07:54.0642440Z 
+2026-11-28T21:07:54.0643050Z     If no build configuration is specified and -scheme is not passed then "Release" is used.
+2026-11-28T21:07:54.0643640Z 
+2026-11-28T21:07:54.0643790Z     Schemes:
+2026-11-28T21:07:54.0644190Z         AirFloat
+2026-11-28T21:07:54.0644660Z         libairfloat
+2026-11-28T21:07:54.0645250Z 

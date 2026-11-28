@@ -1,0 +1,8 @@
+2026-11-28T21:07:36.7340000Z Requested labels: macos-latest
+2026-11-28T21:07:36.7340000Z Job defined at: dallinadrian543/AirFloat/.github/workflows/objective-c-xcode.yml@refs/heads/master
+2026-11-28T21:07:36.7340000Z Waiting for a runner to pick up this job...
+2026-11-28T21:07:36.7410000Z Job is waiting for a hosted runner to come online.
+2026-11-28T21:07:36.7340000Z Evaluating build.if
+2026-11-28T21:07:36.7340000Z Evaluating: success()
+2026-11-28T21:07:36.7340000Z Result: true
+2026-11-28T21:07:36.7400000Z Job is about to start running on the hosted runner: GitHub Actions 1000000003

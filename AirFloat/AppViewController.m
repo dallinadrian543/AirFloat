@@ -313,19 +313,6 @@ void newServerSession(raop_server_p server, raop_session_p new_session, void* ct
     
 }
 
-- (void)viewDidUnload {
-    
-    [super viewDidUnload];
-    
-    self.adView = nil;
-    self.topView = self.bottomView = nil;
-    self.artworkImageView = nil;
-    self.trackTitelLabel = self.artistNameLabel = nil;
-    
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
-    
-}
-
 - (void)viewWillAppear:(BOOL)animated {
     
     [super viewWillAppear:animated];
@@ -739,9 +726,11 @@ void newServerSession(raop_server_p server, raop_session_p new_session, void* ct
     
 }
 
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation {
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     
-    return ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad || toInterfaceOrientation == UIDeviceOrientationPortrait);
+    return ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad
+            ? UIInterfaceOrientationMaskAll
+            : UIInterfaceOrientationMaskPortrait);
     
 }
 
@@ -771,12 +760,7 @@ void newServerSession(raop_server_p server, raop_session_p new_session, void* ct
 
 #pragma mark - Workaround for iOS Background Mode restrictions
 
-dispatch_block_t helperBackgroundTaskBlock = ^{
-    [[NSThread currentThread] setName:@"helperBackgroundTaskBlock.init"];
-    [[UIApplication sharedApplication] endBackgroundTask:helperBackgroundTask];
-    helperBackgroundTask = UIBackgroundTaskInvalid;
-    helperBackgroundTask = [[UIApplication sharedApplication] beginBackgroundTaskWithExpirationHandler:helperBackgroundTaskBlock];
-};
+static dispatch_block_t helperBackgroundTaskBlock = nil;
 
 
 #pragma mark - Handler for background/foreground state switch
@@ -815,7 +799,8 @@ dispatch_block_t helperBackgroundTaskBlock = ^{
         @autoreleasepool {
             
             [[NSThread currentThread] setName:@"setBackgroundTaskTimeLimit.dispatch_async"];
-            backgroundTaskTimeLimit = [[UIApplication sharedApplication ] backgroundTimeRemaining];
+            NSTimeInterval remaining = [[UIApplication sharedApplication] backgroundTimeRemaining];
+            backgroundTaskTimeLimit = (remaining > 600.0 ? 180 : (int)remaining);
             NSLog(@"setBackgroundTaskTimeLimit to: %i", backgroundTaskTimeLimit);
             
         }
@@ -884,7 +869,7 @@ dispatch_block_t helperBackgroundTaskBlock = ^{
         [[NSThread currentThread] setName:@"doBackgroundTaskAsync.dispatch_async"];
         while ([[UIApplication sharedApplication] applicationState] == UIApplicationStateBackground) {
             NSLog(@"doBackgroundTaskAsync in while loop. TR: %f",  [[UIApplication sharedApplication] backgroundTimeRemaining]);
-            [self performSelector: @selector(keepAlive)];
+            [self keepAlive];
             sleep(5);
         }
         NSLog(@"doBackgroundTaskAsync task ended");

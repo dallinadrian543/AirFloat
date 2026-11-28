@@ -44,12 +44,14 @@ SecKeyRef _crypt_get_private_key(void) {
     
     SecKeyRef privateKey = NULL;
     
-    if (error == noErr && CFArrayGetCount(items) > 0) {
+    if (error == noErr && items != NULL && CFArrayGetCount(items) > 0) {
         CFDictionaryRef identityDict = CFArrayGetValueAtIndex(items, 0);
         SecIdentityRef identity = (SecIdentityRef)CFDictionaryGetValue(identityDict, kSecImportItemIdentity);
-        error = SecIdentityCopyPrivateKey(identity, &privateKey);
-        if (error != noErr)
-            privateKey = NULL;
+        if (identity != NULL) {
+            error = SecIdentityCopyPrivateKey(identity, &privateKey);
+            if (error != noErr)
+                privateKey = NULL;
+        }
     }
     
     CFRelease(key);
@@ -126,7 +128,10 @@ size_t crypt_aes_decrypt(crypt_aes_p d, void* encrypted_data, size_t encrypted_d
     err = CCCryptorCreate(kCCDecrypt, kCCAlgorithmAES128, 0, d->key, 16, d->iv, &cryptor);
     if (err != noErr) return 0;
     err = CCCryptorUpdate(cryptor, encrypted_data, encrypted_data_size, data, data_size, &data_moved);
-    if (err != noErr) return 0;
+    if (err != noErr) {
+        (void)CCCryptorRelease(cryptor);
+        return 0;
+    }
     if (data_moved < encrypted_data_size) {
         memcpy((char*)data + data_moved, (const char*)encrypted_data + data_moved, encrypted_data_size - data_moved);
     }

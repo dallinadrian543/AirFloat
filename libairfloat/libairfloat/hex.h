@@ -9,6 +9,7 @@
 #ifndef __HEX_H
 #define __HEX_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 void hex_encode(const void* content, size_t content_size, void* hex, size_t hex_size);

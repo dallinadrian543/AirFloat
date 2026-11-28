@@ -37,6 +37,7 @@
 #include "mutex.h"
 #include "zeroconf.h"
 #include "settings.h"
+#include "endpoint.h"
 #include "webserver.h"
 #include "raopsession.h"
 #include "raopserver.h"
@@ -72,7 +73,7 @@ bool _raop_server_web_connection_accept_callback(web_server_p server, web_server
     }
     
 #if (!defined(ALLOW_LOCALHOST))
-    if (!sockaddr_equals_host(web_server_connection_get_local_endpoint(connection), web_server_connection_get_remote_endpoint(connection))) {
+    if (!endpoint_equals_host(web_server_connection_get_local_endpoint(connection), web_server_connection_get_remote_endpoint(connection))) {
 #endif
         raop_session_p new_session = raop_session_create(rs, connection, rs->settings);
         

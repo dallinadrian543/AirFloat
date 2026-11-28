@@ -1,0 +1,74 @@
+﻿2026-11-28T21:07:41.0835020Z ##[group]Run actions/checkout@v5
+2026-11-28T21:07:41.0836100Z with:
+2026-11-28T21:07:41.0836530Z   repository: dallinadrian543/AirFloat
+2026-11-28T21:07:41.0843860Z   token: ***
+2026-11-28T21:07:41.0845520Z   ssh-strict: true
+2026-11-28T21:07:41.0845940Z   ssh-user: git
+2026-11-28T21:07:41.0846310Z   persist-credentials: true
+2026-11-28T21:07:41.0846700Z   clean: true
+2026-11-28T21:07:41.0847060Z   sparse-checkout-cone-mode: true
+2026-11-28T21:07:41.0847480Z   fetch-depth: 1
+2026-11-28T21:07:41.0848540Z   fetch-tags: false
+2026-11-28T21:07:41.0848970Z   show-progress: true
+2026-11-28T21:07:41.0849360Z   lfs: false
+2026-11-28T21:07:41.0849760Z   submodules: false
+2026-11-28T21:07:41.0850130Z   set-safe-directory: true
+2026-11-28T21:07:41.0850510Z   allow-unsafe-pr-checkout: false
+2026-11-28T21:07:41.0852450Z ##[endgroup]
+2026-11-28T21:07:41.7215720Z Syncing repository: dallinadrian543/AirFloat
+2026-11-28T21:07:41.7218360Z ##[group]Getting Git version info
+2026-11-28T21:07:41.7219230Z Working directory is '/Users/runner/work/AirFloat/AirFloat'
+2026-11-28T21:07:41.7220330Z [command]/opt/homebrew/bin/git version
+2026-11-28T21:07:41.7713290Z git version 2.56.1
+2026-11-28T21:07:41.7950630Z ##[endgroup]
+2026-11-28T21:07:41.7964460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4b6c853e-e62b-43ce-8acc-5af65c2f24b6/.gitconfig'
+2026-11-28T21:07:41.7970490Z Temporarily overriding HOME='/Users/runner/work/_temp/4b6c853e-e62b-43ce-8acc-5af65c2f24b6' before making global git config changes
+2026-11-28T21:07:41.7973830Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T21:07:41.7976670Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/AirFloat/AirFloat
+2026-11-28T21:07:41.8299610Z Deleting the contents of '/Users/runner/work/AirFloat/AirFloat'
+2026-11-28T21:07:41.8311830Z ##[group]Initializing the repository
+2026-11-28T21:07:41.8313480Z [command]/opt/homebrew/bin/git init /Users/runner/work/AirFloat/AirFloat
+2026-11-28T21:07:41.8766970Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T21:07:41.8932910Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T21:07:41.8934280Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T21:07:41.8934890Z hint: call:
+2026-11-28T21:07:41.8935350Z hint:
+2026-11-28T21:07:41.8936020Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T21:07:41.8936730Z hint:
+2026-11-28T21:07:41.8937380Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T21:07:41.8938330Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T21:07:41.8939080Z hint:
+2026-11-28T21:07:41.8939630Z hint: 	git branch -m <name>
+2026-11-28T21:07:41.8940220Z hint:
+2026-11-28T21:07:41.8941030Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T21:07:41.8942160Z Initialized empty Git repository in /Users/runner/work/AirFloat/AirFloat/.git/
+2026-11-28T21:07:41.8944360Z [command]/opt/homebrew/bin/git remote add origin https://github.com/dallinadrian543/AirFloat
+2026-11-28T21:07:41.9086730Z ##[endgroup]
+2026-11-28T21:07:41.9091790Z ##[group]Disabling automatic garbage collection
+2026-11-28T21:07:41.9099740Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-28T21:07:41.9203330Z ##[endgroup]
+2026-11-28T21:07:41.9204330Z ##[group]Setting up auth
+2026-11-28T21:07:41.9206750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T21:07:41.9304380Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T21:07:42.1042140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T21:07:42.1130860Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T21:07:42.3591560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T21:07:42.3902980Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T21:07:42.5462910Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T21:07:42.5773210Z ##[endgroup]
+2026-11-28T21:07:42.5886180Z ##[group]Fetching the repository
+2026-11-28T21:07:42.5904020Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +66db2fb0131f29c58c1449078d5167ccbaf6564e:refs/remotes/origin/master
+2026-11-28T21:07:43.4004230Z From https://github.com/dallinadrian543/AirFloat
+2026-11-28T21:07:43.4014040Z  * [new ref]         66db2fb0131f29c58c1449078d5167ccbaf6564e -> origin/master
+2026-11-28T21:07:43.4030520Z ##[endgroup]
+2026-11-28T21:07:43.4034260Z ##[group]Determining the checkout info
+2026-11-28T21:07:43.4039540Z ##[endgroup]
+2026-11-28T21:07:43.4041160Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-11-28T21:07:43.4161070Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T21:07:43.4283450Z ##[group]Checking out the ref
+2026-11-28T21:07:43.4286100Z [command]/opt/homebrew/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-11-28T21:07:43.6513010Z Reset branch 'master'
+2026-11-28T21:07:43.6534190Z branch 'master' set up to track 'origin/master'.
+2026-11-28T21:07:43.6542900Z ##[endgroup]
+2026-11-28T21:07:43.6804180Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-28T21:07:43.6822410Z 66db2fb0131f29c58c1449078d5167ccbaf6564e
