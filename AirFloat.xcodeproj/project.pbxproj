@@ -890,7 +890,9 @@
 					"\"$(SRCROOT)/..\"",
 					"\"$(SRCROOT)\"",
 				);
-				ONLY_ACTIVE_ARCH = YES;
+				ARCHS = arm64;
+				ONLY_ACTIVE_ARCH = NO;
+				VALID_ARCHS = arm64;
 				OTHER_CFLAGS = "-DUSE_BSD_SOCKETS";
 				OTHER_LDFLAGS = (
 					"-all_load",
@@ -972,7 +974,9 @@
 					"\"$(SRCROOT)/..\"",
 					"\"$(SRCROOT)\"",
 				);
-				ONLY_ACTIVE_ARCH = YES;
+				ARCHS = arm64;
+				ONLY_ACTIVE_ARCH = NO;
+				VALID_ARCHS = arm64;
 				OTHER_CFLAGS = (
 					"-DLOG_SERVER",
 					"-DALLOW_LOCALHOST",
@@ -1122,7 +1126,9 @@
 					"\"$(SRCROOT)/..\"",
 					"\"$(SRCROOT)\"",
 				);
-				ONLY_ACTIVE_ARCH = YES;
+				ARCHS = arm64;
+				ONLY_ACTIVE_ARCH = NO;
+				VALID_ARCHS = arm64;
 				OTHER_LDFLAGS = (
 					"-all_load",
 					"-ObjC",
@@ -1191,7 +1197,9 @@
 					"\"$(SRCROOT)/..\"",
 					"\"$(SRCROOT)\"",
 				);
-				ONLY_ACTIVE_ARCH = YES;
+				ARCHS = arm64;
+				ONLY_ACTIVE_ARCH = NO;
+				VALID_ARCHS = arm64;
 				OTHER_LDFLAGS = (
 					"-all_load",
 					"-ObjC",

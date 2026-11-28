@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #0d0e11;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* AirFloatFlipInView exact CAKeyframeAnimation replica */
+@keyframes airfloat-flip-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(90deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(-45deg);
+  }
+  72% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(11.25deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg);
+  }
+}
+
+.airfloat-flip-in {
+  transform-origin: 0% 0%;
+  animation: airfloat-flip-in 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* UIView+AirFloatAdditions shake exact replica: [30, -20, 20, -10, 0] over 0.3s */
+@keyframes airfloat-shake {
+  0% {
+    transform: translateX(0px);
+  }
+  20% {
+    transform: translateX(30px);
+  }
+  45% {
+    transform: translateX(-20px);
+  }
+  70% {
+    transform: translateX(20px);
+  }
+  88% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.airfloat-shake {
+  animation: airfloat-shake 0.3s ease-in-out;
+}
+
+/* AirFloatScrollingLabel horizontal marquee when overflowing */
+@keyframes airfloat-marquee {
+  0%,
+  18% {
+    transform: translateX(0%);
+  }
+  65%,
+  82% {
+    transform: translateX(var(--scroll-distance, 0px));
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.airfloat-scrolling-active {
+  animation: airfloat-marquee var(--scroll-duration, 10s) linear infinite;
+}
+
+.airfloat-scroll-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 3%,
+    black 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 3%,
+    black 97%,
+    transparent 100%
+  );
+}
+
+/* Hide scrollbars cleanly like iOS UIScrollView */
+.airfloat-scrollview {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.airfloat-scrollview::-webkit-scrollbar {
+  display: none;
+}
+
+/* Support.html exact typography */
+.airfloat-support-content {
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  color: #ffffff;
+  width: 280px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.airfloat-support-content h1 {
+  text-align: center;
+  margin: 15px 0;
+  padding: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.airfloat-support-content p {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.3em;
+  margin: 12px 0;
+}
+
+.airfloat-support-content a,
+.airfloat-support-content a:visited,
+.airfloat-support-content a:active {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+}

@@ -1,0 +1,4 @@
+{
+  "name": "AirFloat",
+  "description": "AirPlay Audio (RAOP) receiver web application migrated from the AirFloat iOS app, featuring animated receiver standby slides, live track/artwork display, DACP playback controls, Web Audio streaming simulation, settings, and support."
+}

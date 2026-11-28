@@ -63,7 +63,7 @@ NSString *const SettingsUpdatedNotification = @"SettingsUpdatedNotification";
     
     [super viewDidLoad];
     
-    ((UIScrollView*)self.view).contentSize = CGSizeMake(320, 358);
+    ((UIScrollView*)self.view).contentSize = CGSizeMake(self.view.bounds.size.width, 436);
     
     self.nameField.text = NSStandardUserDefaults.name;
     self.authenticationField.text = NSStandardUserDefaults.password;
