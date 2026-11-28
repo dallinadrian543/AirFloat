@@ -1,30 +1,77 @@
-name: Xcode - Build and Analyze
+name: Xcode - Build, Analyze, and Package iPhone 6s IPA
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "main" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build and analyse default scheme using xcodebuild command
+    name: Build for iPhone 6s (arm64) & Generate IPA
     runs-on: macos-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set Default Scheme
+
+      - name: Select Xcode & Inspect Project
         run: |
-          scheme_list=$(xcodebuild -list -json | tr -d "\n")
-          default=$(echo $scheme_list | ruby -e "require 'json'; puts JSON.parse(STDIN.gets)['project']['targets'][0]")
-          echo $default | cat >default
-          echo Using default scheme: $default
-      - name: Build
-        env:
-          scheme: ${{ 'default' }}
+          xcodebuild -version
+          xcodebuild -project AirFloat.xcodeproj -list
+
+      - name: Analyze (iPhone 6s / arm64)
         run: |
-          if [ $scheme = default ]; then scheme=$(cat default); fi
-          if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
-          file_to_build=`echo $file_to_build | awk '{$1=$1;print}'`
-          xcodebuild clean build analyze -scheme "$scheme" -"$filetype_parameter" "$file_to_build" | xcpretty && exit ${PIPESTATUS[0]}
+          set -o pipefail
+          xcodebuild analyze \
+            -project AirFloat.xcodeproj \
+            -target AirFloat \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 \
+            VALID_ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=12.0 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
+
+      - name: Build AirFloat.app for iPhone 6s (arm64)
+        run: |
+          set -o pipefail
+          xcodebuild clean build \
+            -project AirFloat.xcodeproj \
+            -target AirFloat \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 \
+            VALID_ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=12.0 \
+            ENABLE_BITCODE=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            SYMROOT="$PWD/build" \
+            | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
+
+      - name: Package Unsigned IPA for iPhone 6s
+        run: |
+          APP_PATH="build/Release-iphoneos/AirFloat.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: $APP_PATH not found"
+            exit 1
+          fi
+          rm -rf ipa
+          mkdir -p ipa/Payload
+          cp -R "$APP_PATH" ipa/Payload/
+          (cd ipa && zip -r ../AirFloat-iPhone6s.ipa Payload)
+          ls -lh AirFloat-iPhone6s.ipa
+
+      - name: Upload iPhone 6s IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirFloat-iPhone6s-ipa
+          path: AirFloat-iPhone6s.ipa
