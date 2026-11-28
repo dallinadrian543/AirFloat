@@ -34,6 +34,7 @@
 #include <strings.h>
 #include <assert.h>
 #include <math.h>
+#include <arpa/inet.h>
 
 #include "crypt.h"
 #include "mutex.h"
@@ -140,7 +141,7 @@ struct rtp_packet_t _rtp_header_read(const void* buffer, size_t size) {
     ret.payload_type = b & RTP_PAYLOAD_TYPE;
     ret.marker = b & RTP_MARKER;
     
-    ret.packet_data = (void*)buffer + 4;
+    ret.packet_data = (void*)((const char*)buffer + 4);
     ret.packet_data_size = size - 4;
     
     return ret;
@@ -171,9 +172,9 @@ void _rtp_recorder_process_timing_packet(struct rtp_recorder_t* rr, struct rtp_p
     assert(packet != NULL);
     
     double current_time = hardware_get_time();
-    double reference_time = _ntp_time_to_hardware_time(*(struct ntp_time*)(packet->packet_data + 4));
-    double received_time = _ntp_time_to_hardware_time(*(struct ntp_time*)(packet->packet_data + 12));
-    double send_time = _ntp_time_to_hardware_time(*(struct ntp_time*)(packet->packet_data + 20));
+    double reference_time = _ntp_time_to_hardware_time(*(struct ntp_time*)((const char*)packet->packet_data + 4));
+    double received_time = _ntp_time_to_hardware_time(*(struct ntp_time*)((const char*)packet->packet_data + 12));
+    double send_time = _ntp_time_to_hardware_time(*(struct ntp_time*)((const char*)packet->packet_data + 20));
     
     double delay = ((current_time - reference_time) - (send_time - received_time)) / 2;
     double client_time = received_time + (send_time - received_time) + delay;
@@ -228,7 +229,7 @@ void _rtp_recorder_process_sync_packet(struct rtp_recorder_t* rr, struct rtp_pac
     assert(packet != NULL);
     
     uint32_t current_rtp_time = ntohl(*((uint32_t*)packet->packet_data));
-    double current_time = _ntp_time_to_hardware_time(*(struct ntp_time*)(packet->packet_data + 4));
+    double current_time = _ntp_time_to_hardware_time(*(struct ntp_time*)((const char*)packet->packet_data + 4));
     uint32_t next_rtp_time = ntohl(*((uint32_t*)packet->packet_data + 12));
     
     log_message(LOG_INFO, "Sync packet (Playhead frame: %u - current time: %1.6f - next frame: %u)", current_rtp_time, current_time, next_rtp_time);
@@ -266,7 +267,7 @@ void _rtp_recorder_process_audio_packet(struct rtp_recorder_t* rr, struct rtp_pa
     uint32_t rtp_time = ntohl(*(uint32_t*)packet->packet_data);
     uint16_t c_seq = packet->seq_num;
     
-    char* packet_audio_data = packet->packet_data + 8;
+    char* packet_audio_data = (char*)packet->packet_data + 8;
     size_t len = packet->packet_data_size - 8;
     
     char* decoded_audio_data = (char*)malloc(len);
@@ -305,7 +306,7 @@ size_t _rtp_recorder_socket_data_received_airtunes_v1(struct rtp_recorder_t* rr,
         
         if (((char*)buffer)[read] == '\xf0' && ((char*)buffer)[read + 1] == '\xff') {
             
-            struct rtp_packet_t packet = _rtp_header_read(&((char*)&buffer)[read], packet_size);
+            struct rtp_packet_t packet = _rtp_header_read(&((const char*)buffer)[read], packet_size);
             
             packet.seq_num = rr->emulated_seq_no++;
             

@@ -885,7 +885,7 @@ dispatch_block_t helperBackgroundTaskBlock = ^{
         while ([[UIApplication sharedApplication] applicationState] == UIApplicationStateBackground) {
             NSLog(@"doBackgroundTaskAsync in while loop. TR: %f",  [[UIApplication sharedApplication] backgroundTimeRemaining]);
             [self performSelector: @selector(keepAlive)];
-            sleep(5.0);
+            sleep(5);
         }
         NSLog(@"doBackgroundTaskAsync task ended");
     });

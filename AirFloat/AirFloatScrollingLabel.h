@@ -28,7 +28,7 @@
 //  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
 
-#import <UIKit/UIKit.H>
+#import <UIKit/UIKit.h>
 
 @interface AirFloatScrollingLabel : UILabel
 

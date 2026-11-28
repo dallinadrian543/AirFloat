@@ -10,6 +10,7 @@
 
 #include <Security/Security.h>
 #import <CommonCrypto/CommonCryptor.h>
+#import <CommonCrypto/CommonDigest.h>
 #import <CommonCrypto/CommonKeyDerivation.h>
 
 #include <assert.h>
@@ -52,7 +53,7 @@ SecKeyRef _crypt_get_private_key(void) {
     }
     
     CFRelease(key);
-    CFRelease(items);
+    if (items != NULL) CFRelease(items);
     CFRelease(options);
     
     return privateKey;
@@ -127,7 +128,7 @@ size_t crypt_aes_decrypt(crypt_aes_p d, void* encrypted_data, size_t encrypted_d
     err = CCCryptorUpdate(cryptor, encrypted_data, encrypted_data_size, data, data_size, &data_moved);
     if (err != noErr) return 0;
     if (data_moved < encrypted_data_size) {
-        memcpy(data + data_moved, encrypted_data + data_moved, encrypted_data_size - data_moved);
+        memcpy((char*)data + data_moved, (const char*)encrypted_data + data_moved, encrypted_data_size - data_moved);
     }
     (void)CCCryptorRelease(cryptor);
     

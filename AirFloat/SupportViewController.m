@@ -30,9 +30,11 @@
 
 #import "SupportViewController.h"
 
-@interface SupportViewController ()
+@interface SupportViewController () {
+    CGFloat _contentHeight;
+}
 
-@property (nonatomic, strong) IBOutlet UIWebView* webView;
+@property (nonatomic, strong) WKWebView* webView;
 
 @end
 
@@ -42,22 +44,28 @@
     
     [super viewDidLoad];
     
-    [self.webView loadHTMLString:[NSString stringWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"Support"
-                                                                                                    ofType:@"html"]
-                                                           encoding:NSUTF8StringEncoding
-                                                              error:nil]
-                         baseURL:[[NSBundle mainBundle] bundleURL]];
-    
-    for (UIView *view in [[[self.webView subviews] objectAtIndex:0] subviews])
-        if([view isKindOfClass:[UIImageView class]])
-            [view removeFromSuperview];
-    
-    if ([self.webView respondsToSelector:@selector(scrollView)]) {
-        self.webView.scrollView.decelerationRate = UIScrollViewDecelerationRateNormal;
-        self.webView.scrollView.showsVerticalScrollIndicator = ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPhone);
-    }
-    
+    WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
+    self.webView = [[WKWebView alloc] initWithFrame:self.view.bounds configuration:configuration];
+    self.webView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.webView.navigationDelegate = self;
+    self.webView.opaque = NO;
+    self.webView.backgroundColor = [UIColor clearColor];
+    self.webView.scrollView.backgroundColor = [UIColor clearColor];
+    self.webView.scrollView.decelerationRate = UIScrollViewDecelerationRateNormal;
+    self.webView.scrollView.showsVerticalScrollIndicator = ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPhone);
     self.webView.alpha = 0.0;
+    
+    [self.view addSubview:self.webView];
+    
+    NSString *supportPath = [[NSBundle mainBundle] pathForResource:@"Support" ofType:@"html"];
+    if (supportPath != nil) {
+        NSString *html = [NSString stringWithContentsOfFile:supportPath
+                                                   encoding:NSUTF8StringEncoding
+                                                      error:nil];
+        if (html != nil) {
+            [self.webView loadHTMLString:html baseURL:[[NSBundle mainBundle] bundleURL]];
+        }
+    }
     
     [self centerContent];
     
@@ -65,13 +73,11 @@
 
 - (CGFloat)heightOfContentInScrollView:(UIScrollView *)scrollView {
     
-    NSString* documentHeight = [self.webView stringByEvaluatingJavaScriptFromString:@"document.getElementById('contentholder').getBoundingClientRect().top + document.getElementById('contentholder').getBoundingClientRect().height"];
-    
-    return [documentHeight doubleValue];
+    return _contentHeight;
     
 }
 
-- (void)webViewDidFinishLoad:(UIWebView *)webView {
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
     
     [UIView animateWithDuration:0.5
                           delay:0.0
@@ -80,18 +86,29 @@
                          self.webView.alpha = 1.0;
                      } completion:nil];
     
-    [self centerContent];
+    __weak typeof(self) weakSelf = self;
+    [self.webView evaluateJavaScript:@"document.getElementById('contentholder').getBoundingClientRect().top + document.getElementById('contentholder').getBoundingClientRect().height"
+                   completionHandler:^(id result, NSError *error) {
+                       SupportViewController *strongSelf = weakSelf;
+                       if (strongSelf != nil && [result respondsToSelector:@selector(doubleValue)]) {
+                           strongSelf->_contentHeight = [result doubleValue];
+                           [strongSelf centerContent];
+                       }
+                   }];
     
 }
 
-- (BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:(UIWebViewNavigationType)navigationType {
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     
-    if (navigationType == UIWebViewNavigationTypeLinkClicked || navigationType == UIWebViewNavigationTypeFormSubmitted) {
-        [[UIApplication sharedApplication] openURL:[request URL]];
-        return NO;
+    if (navigationAction.navigationType == WKNavigationTypeLinkActivated || navigationAction.navigationType == WKNavigationTypeFormSubmitted) {
+        if (navigationAction.request.URL != nil) {
+            [[UIApplication sharedApplication] openURL:navigationAction.request.URL options:@{} completionHandler:nil];
+        }
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
     
-    return YES;
+    decisionHandler(WKNavigationActionPolicyAllow);
     
 }
 

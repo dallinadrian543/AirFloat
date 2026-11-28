@@ -64,7 +64,7 @@ void _web_client_connection_send_next_request(struct web_client_connection_t* wc
     if (web_client_connection_is_connected(wc) && wc->requests_count > 0) {
         
         size_t request_len = web_request_write(wc->requests[0], NULL, 0);
-        char* data[request_len];
+        char data[request_len];
         web_request_write(wc->requests[0], data, request_len);
         
         log_data(LOG_COMMUNICATION, data, request_len);

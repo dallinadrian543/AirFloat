@@ -138,22 +138,23 @@ bool _raop_session_check_authentication(struct raop_session_t* rs, const char* m
         
         if (authentication_parameter != NULL) {
             
-            const char* param_begin = strstr(authentication_parameter, " ") + 1;
+            const char* space = strstr(authentication_parameter, " ");
+            const char* param_begin = (space != NULL ? space + 1 : NULL);
             if (param_begin) {
                 
                 parameters_p parameters = parameters_create(param_begin, strlen(param_begin), parameters_type_http_authentication);
                 
                 const char* nonce = parameters_value_for_key(parameters, "nonce");
                 const char* response = parameters_value_for_key(parameters, "response");
-                
-                char w_response[strlen(response) + 1];
-                strcpy(w_response, response);
+                const char* username = parameters_value_for_key(parameters, "username");
+                const char* realm =  parameters_value_for_key(parameters, "realm");
                 
                 // Check if nonce is correct
-                if (nonce != NULL && strlen(nonce) == 32 && strcmp(nonce, rs->authentication_digest_nonce) == 0) {
+                if (nonce != NULL && response != NULL && username != NULL && realm != NULL && strlen(response) >= 32 && strlen(nonce) == 32 && strcmp(nonce, rs->authentication_digest_nonce) == 0) {
                     
-                    const char* username = parameters_value_for_key(parameters, "username");
-                    const char* realm =  parameters_value_for_key(parameters, "realm");
+                    char w_response[strlen(response) + 1];
+                    strcpy(w_response, response);
+                    
                     size_t pw_len = strlen(rs->password);
                     
                     char a1pre[strlen(username) + strlen(realm) + pw_len + 3];
@@ -306,9 +307,9 @@ void _raop_session_raop_connection_request_callback(web_server_connection_p conn
             
             const char* content_type = web_headers_value(request_headers, "Content-Type");
             
-            if (strcmp(content_type, "application/sdp") == 0 || strcmp(content_type, "text/parameters") == 0) {
+            if (content_type != NULL && (strcmp(content_type, "application/sdp") == 0 || strcmp(content_type, "text/parameters") == 0)) {
                 
-                char* content[content_length];
+                char content[content_length];
                 
                 web_request_get_content(request, content, content_length);
                 

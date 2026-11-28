@@ -237,21 +237,21 @@ void audio_output_session_start(void) {
         NSError *rateError = nil;
         [[AVAudioSession sharedInstance] setPreferredSampleRate:sampleRate error:&rateError];
         if (rateError) {
-            log_message(LOG_ERROR, "Error setting SampleRate: %@", [rateError description]);
+            log_message(LOG_ERROR, "Error setting SampleRate: %s", [[rateError description] UTF8String]);
         }
         
         // AVAudioSession: Buffer Duration
         NSError *bufferError = nil;
         [[AVAudioSession sharedInstance] setPreferredIOBufferDuration:bufferLength error:&bufferError];
         if (bufferError) {
-            log_message(LOG_ERROR, "Error setting BufferDuration: %@", [bufferError description]);
+            log_message(LOG_ERROR, "Error setting BufferDuration: %s", [[bufferError description] UTF8String]);
         }
         
         // AVAudioSession: Category
         NSError *categoryError = nil;
         [[AVAudioSession sharedInstance] setCategory: AVAudioSessionCategoryPlayback error:&categoryError];
         if (categoryError) {
-            log_message(LOG_ERROR, "Error setting Category: %@", [categoryError description]);
+            log_message(LOG_ERROR, "Error setting Category: %s", [[categoryError description] UTF8String]);
         }
         
         // AVAudioSession: Activation
@@ -259,7 +259,7 @@ void audio_output_session_start(void) {
         BOOL didActivate = [[AVAudioSession sharedInstance] setActive: YES error: &activationError];
         if (!didActivate) {
             if (activationError) {
-                log_message(LOG_ERROR, "Could not activate AVAudioSession, Error %@", [activationError localizedDescription]);
+                log_message(LOG_ERROR, "Could not activate AVAudioSession, Error %s", [[activationError localizedDescription] UTF8String]);
             } else {
                 log_message(LOG_ERROR, "Could not activate AVAudioSession");
             }
@@ -273,7 +273,7 @@ void audio_output_session_stop(void) {
     BOOL didDeactivate = [[AVAudioSession sharedInstance] setActive:NO withOptions: AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error: &deactivationError];
     if (!didDeactivate) {
         if (deactivationError) {
-            log_message(LOG_ERROR, "Could not deactivate AVAudioSession, Error %@", [deactivationError localizedDescription]);
+            log_message(LOG_ERROR, "Could not deactivate AVAudioSession, Error %s", [[deactivationError localizedDescription] UTF8String]);
         } else {
             log_message(LOG_ERROR, "Could not deactivate AVAudioSession");
         }

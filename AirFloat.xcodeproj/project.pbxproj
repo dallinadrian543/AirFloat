@@ -17,6 +17,7 @@
 		4898FA9513CF17BC006EC97E /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4898FA9413CF17BC006EC97E /* QuartzCore.framework */; };
 		4898FA9713CF2D6C006EC97E /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4898FA9613CF2D6C006EC97E /* AudioToolbox.framework */; };
 		B10000011B7BFD9800000001 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B10000021B7BFD9800000001 /* Security.framework */; };
+		B10000031B7BFD9800000001 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B10000041B7BFD9800000001 /* WebKit.framework */; };
 		A10392D314E9B58400DB356F /* BarButton.png in Resources */ = {isa = PBXBuildFile; fileRef = A10392CF14E9B58400DB356F /* BarButton.png */; };
 		A10392D414E9B58400DB356F /* BarButton@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A10392D014E9B58400DB356F /* BarButton@2x.png */; };
 		A10392D514E9B58400DB356F /* BarButtonHighlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = A10392D114E9B58400DB356F /* BarButtonHighlighted.png */; };
@@ -147,7 +148,7 @@
 		A10392D014E9B58400DB356F /* BarButton@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BarButton@2x.png"; sourceTree = "<group>"; };
 		A10392D114E9B58400DB356F /* BarButtonHighlighted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BarButtonHighlighted.png; sourceTree = "<group>"; };
 		A10392D214E9B58400DB356F /* BarButtonHighlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BarButtonHighlighted@2x.png"; sourceTree = "<group>"; };
-		A10392D814E9B6C400DB356F /* AirFloatBarButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = AirFloatBarButton.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		A10392D814E9B6C400DB356F /* AirFloatBarButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = AirFloatBarButton.h; sourceTree = "<group>"; };
 		A10392D914E9B6C400DB356F /* AirFloatBarButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AirFloatBarButton.m; sourceTree = "<group>"; };
 		A10EB41614E8374F00615CDB /* Next.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Next.png; sourceTree = "<group>"; };
 		A10EB41714E8374F00615CDB /* Next@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Next@2x.png"; sourceTree = "<group>"; };
@@ -251,6 +252,7 @@
 		A1EB94071DD7DDB600ED8159 /* NSUserDefaults+AirFloatAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSUserDefaults+AirFloatAdditions.h"; sourceTree = "<group>"; };
 		A1EB94081DD7DDB600ED8159 /* NSUserDefaults+AirFloatAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSUserDefaults+AirFloatAdditions.m"; sourceTree = "<group>"; };
 		B10000021B7BFD9800000001 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		B10000041B7BFD9800000001 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -259,6 +261,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C001F1F41CD888C1005954E3 /* liblibairfloat.a in Frameworks */,
+				B10000031B7BFD9800000001 /* WebKit.framework in Frameworks */,
 				B10000011B7BFD9800000001 /* Security.framework in Frameworks */,
 				A1ACB4F416FA286F008E4C4F /* OpenGLES.framework in Frameworks */,
 				A1ACB4EE16FA2264008E4C4F /* CoreImage.framework in Frameworks */,
@@ -312,6 +315,7 @@
 				4898F9F613CDAAD1006EC97E /* CoreGraphics.framework */,
 				A13F21C616ED10A900365A6D /* CFNetwork.framework */,
 				B10000021B7BFD9800000001 /* Security.framework */,
+				B10000041B7BFD9800000001 /* WebKit.framework */,
 			);
 			name = Frameworks;
 			path = ..;

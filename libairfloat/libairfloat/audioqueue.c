@@ -109,7 +109,7 @@ void audio_packet_set_buffer(struct audio_packet_t* ap, void* in_buffer, size_t 
     if (in_buffer != NULL) {
         ap->buffer = malloc(packet_size);
         memcpy(ap->buffer, in_buffer, in_buffer_size);
-        bzero(&ap->buffer[in_buffer_size], packet_size - in_buffer_size);
+        bzero((char*)ap->buffer + in_buffer_size, packet_size - in_buffer_size);
         ap->buffer_size = packet_size;
     } else
         ap->buffer = NULL;
@@ -288,7 +288,7 @@ struct audio_packet_t* _audio_queue_add_empty_packet(struct audio_queue_t* aq) {
         new_packet->seq_no = aq->queue_tail->seq_no + 1;
     
     size_t size = aq->output_format.frame_size * aq->output_format.frames_per_packet;
-    char* empty_buffer[size];
+    char empty_buffer[size];
     bzero(empty_buffer, size);
     audio_packet_set_buffer(new_packet, empty_buffer, size, size);
     

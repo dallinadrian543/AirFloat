@@ -28,8 +28,9 @@
 //  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
 
+#import <WebKit/WebKit.h>
 #import "PanelViewController.h"
 
-@interface SupportViewController : PanelViewController <UIWebViewDelegate>
+@interface SupportViewController : PanelViewController <WKNavigationDelegate>
 
 @end

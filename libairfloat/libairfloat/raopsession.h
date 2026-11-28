@@ -33,6 +33,7 @@
 
 #include "settings.h"
 #include "dacpclient.h"
+#include "webserverconnection.h"
 #include "raopserver.h"
 
 #ifndef _rsp

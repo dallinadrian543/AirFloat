@@ -40,7 +40,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             GCC_TREAT_WARNINGS_AS_ERRORS=NO \
-            OTHER_CFLAGS='$(inherited) -Wno-implicit-function-declaration' \
+            WARNING_CFLAGS='$(inherited) -Wno-deprecated-declarations' \
             SYMROOT="$PWD/build"
 
       - name: Build AirFloat.app for iPhone 6s (arm64)
@@ -62,7 +62,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             GCC_TREAT_WARNINGS_AS_ERRORS=NO \
-            OTHER_CFLAGS='$(inherited) -Wno-implicit-function-declaration' \
+            WARNING_CFLAGS='$(inherited) -Wno-deprecated-declarations' \
             SYMROOT="$PWD/build"
 
       - name: Package Unsigned IPA for iPhone 6s
