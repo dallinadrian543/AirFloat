@@ -30,8 +30,11 @@
 
 #ifdef __APPLE__
 
+#import <assert.h>
 #import <stdint.h>
 #import <stdbool.h>
+#import <stdlib.h>
+#import <strings.h>
 
 #import <TargetConditionals.h>
 #if TARGET_OS_IPHONE
@@ -224,7 +227,7 @@ void audio_output_set_callback(struct audio_output_t* ao, audio_output_callback 
     
 }
 
-void audio_output_session_start () {
+void audio_output_session_start(void) {
     
         double sampleRate = 44100.0;
         float frameCount = 4096.0f;
@@ -263,7 +266,7 @@ void audio_output_session_start () {
         }
 }
 
-void audio_output_session_stop () {
+void audio_output_session_stop(void) {
     
     // AVAudioSession: De-Activation
     NSError *deactivationError = nil;

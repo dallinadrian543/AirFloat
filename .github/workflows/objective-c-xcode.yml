@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Select Xcode & Inspect Project
         run: |
@@ -30,13 +30,18 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             ARCHS=arm64 \
-            VALID_ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=NO \
             IPHONEOS_DEPLOYMENT_TARGET=12.0 \
+            ENABLE_BITCODE=NO \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
+            GCC_TREAT_WARNINGS_AS_ERRORS=NO \
+            OTHER_CFLAGS='$(inherited) -Wno-implicit-function-declaration' \
+            SYMROOT="$PWD/build"
 
       - name: Build AirFloat.app for iPhone 6s (arm64)
         run: |
@@ -47,15 +52,18 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             ARCHS=arm64 \
-            VALID_ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=NO \
             IPHONEOS_DEPLOYMENT_TARGET=12.0 \
             ENABLE_BITCODE=NO \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            SYMROOT="$PWD/build" \
-            | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
+            GCC_TREAT_WARNINGS_AS_ERRORS=NO \
+            OTHER_CFLAGS='$(inherited) -Wno-implicit-function-declaration' \
+            SYMROOT="$PWD/build"
 
       - name: Package Unsigned IPA for iPhone 6s
         run: |
@@ -71,7 +79,7 @@ jobs:
           ls -lh AirFloat-iPhone6s.ipa
 
       - name: Upload iPhone 6s IPA Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: AirFloat-iPhone6s-ipa
           path: AirFloat-iPhone6s.ipa

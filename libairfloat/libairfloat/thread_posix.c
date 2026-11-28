@@ -52,6 +52,7 @@ void* thread_pthread_head(void* ctx) {
     t->fnc(t->ctx);
         
     pthread_exit(0);
+    return NULL;
     
 }
 

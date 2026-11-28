@@ -64,7 +64,7 @@ double hardware_host_time_to_seconds(double host_time) {
     
 }
 
-uint64_t hardware_identifier() {
+uint64_t hardware_identifier(void) {
     
     uint64_t ret = 0;
     
@@ -107,7 +107,7 @@ uint64_t hardware_identifier() {
     
 }
     
-double hardware_get_time() {
+double hardware_get_time(void) {
     
     return hardware_host_time_to_seconds(mach_absolute_time());
     

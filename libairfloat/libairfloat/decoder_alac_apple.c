@@ -30,7 +30,9 @@
 
 #if defined(__APPLE__)
 
+#include <assert.h>
 #include <stdint.h>
+#include <strings.h>
 
 #include <AudioToolbox/AudioToolbox.h>
 

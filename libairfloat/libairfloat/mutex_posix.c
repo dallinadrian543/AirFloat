@@ -34,6 +34,7 @@
 #include <pthread.h>
 #include <sys/time.h>
 #include <string.h>
+#include <strings.h>
 
 #include "log.h"
 #include "thread.h"
@@ -47,7 +48,7 @@ struct mutex_t {
     char name[MAX_NAME_LENGTH];
 };
 
-struct mutex_t* mutex_create() {
+struct mutex_t* mutex_create(void) {
     
     struct mutex_t* m = (struct mutex_t*)malloc(sizeof(struct mutex_t));
     bzero(m, sizeof(struct mutex_t));

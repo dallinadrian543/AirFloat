@@ -30,6 +30,8 @@
 
 #import "NSUserDefaults+AirFloatAdditions.h"
 
+#import <unistd.h>
+#import <string.h>
 #import <MediaPlayer/MediaPlayer.h>
 #import <libairfloat/webserverconnection.h>
 #import <libairfloat/dacpclient.h>

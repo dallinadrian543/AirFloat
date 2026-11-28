@@ -298,7 +298,7 @@ void _zeroconf_dacp_discover_destroy(void* object) {
     
 }
 
-struct zeroconf_dacp_discover_t* zeroconf_dacp_discover_create() {
+struct zeroconf_dacp_discover_t* zeroconf_dacp_discover_create(void) {
     
     struct zeroconf_dacp_discover_t* zd = (struct zeroconf_dacp_discover_t*)object_create(sizeof(struct zeroconf_dacp_discover_t), _zeroconf_dacp_discover_destroy);
     

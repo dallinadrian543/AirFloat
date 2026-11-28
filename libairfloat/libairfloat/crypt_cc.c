@@ -12,6 +12,7 @@
 #import <CommonCrypto/CommonCryptor.h>
 #import <CommonCrypto/CommonKeyDerivation.h>
 
+#include <assert.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -26,7 +27,7 @@ struct crypt_aes_t {
     uint8_t iv[16];
 };
 
-SecKeyRef _crypt_get_private_key() {
+SecKeyRef _crypt_get_private_key(void) {
     
     uint8_t keyData[strlen(AIRPORT_PRIVATE_KEY_P12)];
     size_t keyDataLen = base64_decode(AIRPORT_PRIVATE_KEY_P12, keyData);
